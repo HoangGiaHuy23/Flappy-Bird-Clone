@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Bird Clone By Huy</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="icon" href="./flappy-bird-assets-master/favicon.ico" />
+</head>
+
+<body>
+  <!-- Background -->
+  <div id="background-layer"></div>
+
+  <!-- Game content -->
+  <div id="game-container">
+
+    <!-- Settings button -->
+    <button id="settings-btn">⚙️</button>
+
+    <!-- Settings menu -->
+    <div id="settings-menu" style="display: none;">
+      <h3>Settings</h3>
+
+      <label>Background:</label>
+      <select id="bg-select">
+        <option value="background-day.png">Day</option>
+        <option value="background-night.png">Night</option>
+      </select>
+
+      <label>Pipe Color:</label>
+      <select id="pipe-select">
+        <option value="./flappy-bird-assets-master/sprites/pipe-green.png">Green</option>
+        <option value="./flappy-bird-assets-master/sprites/pipe-red.png">Red</option>
+      </select>
+
+      <label>Bird Color:</label>
+      <select id="bird-select">
+        <option value="blue">Blue</option>
+        <option value="red">Red</option>
+        <option value="yellow">Yellow</option>
+      </select>
+
+      <button id="close-settings">Close</button>
+    </div>
+
+    <!-- Score Image Container -->
+    <div id="score-images"></div>
+
+    <img id="bird" src="./flappy-bird-assets-master/sprites/bluebird-midflap.png" alt="Bird" />
+    
+    <img id="base" src="./flappy-bird-assets-master/sprites/base.png" alt="Base" />
+    
+    <div id="pipes-container"></div>
+
+    <!-- Start Message -->
+    <div id="message">
+      <img src="./flappy-bird-assets-master/sprites/message.png" alt="Start Message" />
+    </div>
+
+    <!-- Game Over Message -->
+    <div id="game-over" style="display: none;">
+      <img src="./flappy-bird-assets-master/sprites/gameover.png" alt="Game Over" />
+      <p id="score-display">Score: 0</p>
+      <p id="high-score-display">High Score: 0</p>
+      <button id="replay-btn">Replay</button>
+    </div>
+  </div>
+
+  <script src="./game.js" type="module"></script>
+</body>
+
+</html>
