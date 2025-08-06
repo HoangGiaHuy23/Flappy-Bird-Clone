@@ -10,6 +10,7 @@ let highScore = localStorage.getItem("flappyHighScore") || 0;
 let turn = 0;
 const gravitySpeed = 2; // px per tick
 const jumpHeight = 45;  // px
+let isAudioEnabled = true;
 
 window.onload = () => {
   bird = document.getElementById("bird");
@@ -26,6 +27,11 @@ window.onload = () => {
 
   message.addEventListener("click", handleUserInput); 
 };
+
+const flapSound = new Audio("./flappy-bird-assets-master/audio/wing.wav");
+const pointSound = new Audio("./flappy-bird-assets-master/audio/point.wav");
+const hitSound = new Audio("./flappy-bird-assets-master/audio/hit.wav");
+const dieSound = new Audio("./flappy-bird-assets-master/audio/die.wav");
 
 // Global pipe & bird image path
 let pipeSprite = "./flappy-bird-assets-master/sprites/pipe-green.png";
@@ -51,6 +57,11 @@ document.getElementById("close-settings").onclick = () => {
 // Dropdown handlers
 document.getElementById("bg-select").onchange = (e) => {
   updateBackground(e.target.value);
+};
+
+document.getElementById("toggle-audio").onclick = () => {
+  isAudioEnabled = !isAudioEnabled;
+  document.getElementById("toggle-audio").textContent = isAudioEnabled ? "Mute Audio" : "Unmute Audio";
 };
 
 document.getElementById("pipe-select").onchange = (e) => {
@@ -108,6 +119,10 @@ function startGravity() {
 }
 
 function birdJump() {
+  if (isAudioEnabled) {
+    flapSound.currentTime = 0; // rewind to start so it can play again fast
+    flapSound.play();
+  };
   birdTop = Math.max(0, birdTop - jumpHeight);
   bird.style.top = birdTop + "px";
 }
@@ -137,7 +152,7 @@ function startPipeGeneration() {
     if (isGameOver) return;
 
     const pipeGap = window.innerHeight * 0.25;
-    const topHeight = Math.floor(Math.random() * (window.innerHeight * 0.35)) + window.innerHeight * 0.2;
+    const topHeight = Math.floor(Math.random() * (window.innerHeight * 0.35)) + window.innerHeight * 0.1;
     const bottomHeight = window.innerHeight - topHeight - pipeGap;
 
     const topPipe = document.createElement("img");
@@ -203,6 +218,10 @@ function startCollisionCheck() {
         birdRect.top < pipeRect.bottom &&
         birdRect.bottom > pipeRect.top
       ) {
+        if (isAudioEnabled) {
+          hitSound.currentTime = 0;
+          hitSound.play();
+        };        
         gameOver();
       }
     });
@@ -212,6 +231,10 @@ function startCollisionCheck() {
 function updateScore() {
   const scoreContainer = document.getElementById("score-images");
   scoreContainer.innerHTML = ""; // Clear previous digits
+  if (isAudioEnabled) {
+    pointSound.currentTime = 0;
+    pointSound.play();
+  };  
 
   const digits = score.toString().split("");
   digits.forEach(d => {
@@ -258,6 +281,11 @@ function gameOver() {
       clearInterval(dropInterval);
     }
   }, 20);
+
+  if (isAudioEnabled) {
+    dieSound.currentTime = 0;
+    dieSound.play();
+  };  
 
   // Show game over message
   showGameOverUI();
